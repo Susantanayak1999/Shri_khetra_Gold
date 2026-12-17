@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Sparkles,
@@ -9,6 +9,9 @@ import {
   Flame,
   MapPin,
   MessageCircle,
+  FlaskConical,
+  Droplets,
+  Utensils,
 } from "lucide-react";
 import Hero from "../components/Hero";
 import ProductCard from "../components/ProductCard";
@@ -22,12 +25,270 @@ import { useLanguage } from "../context/LanguageContext";
 const LAB_IMAGE =
   "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80";
 const STORY_IMAGE =
-  "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85";
+  "/images/kandhamal-to-shrikhetra-story.png";
+
+const DEFAULT_REGION = {
+  stateName: "India",
+  peopleName: "Indian",
+  kitchenTitle: "How Indian Kitchens Use Haldi Every Day",
+  kitchenSubtitle:
+    "One single ingredient — used across everyday meals, traditional drinks, and homemade pickles.",
+};
+
+const REGION_LOOKUP = {
+  odisha: {
+    stateName: "Odisha",
+    peopleName: "Odia",
+    kitchenTitle: "How Odia Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dalma, besara, haldi doodh, and homemade achaar across Odisha.",
+  },
+  orissa: {
+    stateName: "Odisha",
+    peopleName: "Odia",
+    kitchenTitle: "How Odia Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dalma, besara, haldi doodh, and homemade achaar across Odisha.",
+  },
+  karnataka: {
+    stateName: "Karnataka",
+    peopleName: "Kannadiga",
+    kitchenTitle: "How Kannadiga Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in huli, saaru, majjige huli, and household pickles.",
+  },
+  maharashtra: {
+    stateName: "Maharashtra",
+    peopleName: "Maharashtrian",
+    kitchenTitle: "How Maharashtrian Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in varan bhaat, amti, usal, and everyday masalas.",
+  },
+  "tamil nadu": {
+    stateName: "Tamil Nadu",
+    peopleName: "Tamil",
+    kitchenTitle: "How Tamil Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in sambar, rasam, kootu, and household pickles.",
+  },
+  "west bengal": {
+    stateName: "West Bengal",
+    peopleName: "Bengali",
+    kitchenTitle: "How Bengali Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in macher jhol, dal, torkari, and homemade achaar.",
+  },
+  kerala: {
+    stateName: "Kerala",
+    peopleName: "Malayali",
+    kitchenTitle: "How Malayali Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in sambar, avial, meen curry, and household pickles.",
+  },
+  "andhra pradesh": {
+    stateName: "Andhra Pradesh",
+    peopleName: "Telugu",
+    kitchenTitle: "How Telugu Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in pulusu, pappu, avakaya, and daily curries.",
+  },
+  telangana: {
+    stateName: "Telangana",
+    peopleName: "Telugu",
+    kitchenTitle: "How Telugu Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in pulusu, pappu, avakaya, and daily curries.",
+  },
+  gujarat: {
+    stateName: "Gujarat",
+    peopleName: "Gujarati",
+    kitchenTitle: "How Gujarati Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, shaak, thepla, and household pickles.",
+  },
+  rajasthan: {
+    stateName: "Rajasthan",
+    peopleName: "Rajasthani",
+    kitchenTitle: "How Rajasthani Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal baati, gatte ki sabzi, and everyday curries.",
+  },
+  punjab: {
+    stateName: "Punjab",
+    peopleName: "Punjabi",
+    kitchenTitle: "How Punjabi Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal makhani, sabzi, and family curries.",
+  },
+  "madhya pradesh": {
+    stateName: "Madhya Pradesh",
+    peopleName: "Indian",
+    kitchenTitle: "How Indian Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used across everyday meals, traditional drinks, and homemade pickles.",
+  },
+  delhi: {
+    stateName: "Delhi",
+    peopleName: "Delhi",
+    kitchenTitle: "How Delhi Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dals, curries, parathas, and homemade pickles.",
+  },
+  "uttar pradesh": {
+    stateName: "Uttar Pradesh",
+    peopleName: "North Indian",
+    kitchenTitle: "How North Indian Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, sabzi, kadhi, and everyday masalas.",
+  },
+  bihar: {
+    stateName: "Bihar",
+    peopleName: "Bihari",
+    kitchenTitle: "How Bihari Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, sabzi, litti chokha, and household pickles.",
+  },
+  jharkhand: {
+    stateName: "Jharkhand",
+    peopleName: "Jharkhandi",
+    kitchenTitle: "How Jharkhandi Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, sabzi, and traditional everyday curries.",
+  },
+  chhattisgarh: {
+    stateName: "Chhattisgarh",
+    peopleName: "Chhattisgarhi",
+    kitchenTitle: "How Chhattisgarhi Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, bhajji, and household masalas.",
+  },
+  assam: {
+    stateName: "Assam",
+    peopleName: "Assamese",
+    kitchenTitle: "How Assamese Kitchens Use Haldi Every Day",
+    kitchenSubtitle:
+      "One single ingredient — used in dal, masor tenga, and household pickles.",
+  },
+};
+
+const TURMERIC_USES = [
+  {
+    icon: Utensils,
+    title: "Everyday Cooking",
+    text: "Dal tadka, sabzi, curry, and rice — natural golden colour and warm earthy flavour.",
+  },
+  {
+    icon: Droplets,
+    title: "Haldi Doodh",
+    text: "A comforting golden turmeric milk for cold evenings and family routines.",
+  },
+  {
+    icon: Flame,
+    title: "Pickles & Marinades",
+    text: "Deep, authentic Kandhamal aroma for homemade achaar and spice blends.",
+  },
+  {
+    icon: Leaf,
+    title: "Kitchen Staple",
+    text: "A single-ingredient turmeric used daily across Indian households.",
+  },
+];
+
+const matchRegion = (rawText) => {
+  if (!rawText) return null;
+  const lowered = String(rawText).toLowerCase();
+  for (const key of Object.keys(REGION_LOOKUP)) {
+    if (lowered.includes(key)) return REGION_LOOKUP[key];
+  }
+  return null;
+};
+
+const fetchWithTimeout = async (url, ms = 3500) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    clearTimeout(timer);
+    return null;
+  }
+};
+
+const detectRegionByLanguage = () => {
+  try {
+    const langs = [...(navigator.languages || []), navigator.language || ""].map((l) =>
+      l.toLowerCase()
+    );
+
+    for (const lang of langs) {
+      if (lang.includes("-or") || lang.startsWith("or")) return REGION_LOOKUP.odisha;
+      if (lang.includes("-kn") || lang.startsWith("kn")) return REGION_LOOKUP.karnataka;
+      if (lang.includes("-mr") || lang.startsWith("mr")) return REGION_LOOKUP.maharashtra;
+      if (lang.includes("-ta") || lang.startsWith("ta")) return REGION_LOOKUP["tamil nadu"];
+      if (lang.includes("-te") || lang.startsWith("te")) return REGION_LOOKUP["andhra pradesh"];
+      if (lang.includes("-gu") || lang.startsWith("gu")) return REGION_LOOKUP.gujarat;
+      if (lang.includes("-ml") || lang.startsWith("ml")) return REGION_LOOKUP.kerala;
+      if (lang.includes("-pa") || lang.startsWith("pa")) return REGION_LOOKUP.punjab;
+      if (lang.includes("-bn") || lang.startsWith("bn")) return REGION_LOOKUP["west bengal"];
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+};
 
 export default function Home() {
   const { t } = useLanguage();
   const { products: PRODUCTS, site: SITE, labReport: LAB_REPORT } = useAdminData();
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [region, setRegion] = useState(() => detectRegionByLanguage() || DEFAULT_REGION);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const runDetection = async () => {
+      const ipapiData = await fetchWithTimeout("https://ipapi.co/json/");
+      if (!cancelled && ipapiData) {
+        const country = (ipapiData.country_code || "").toUpperCase();
+        if (country === "IN") {
+          const found =
+            matchRegion(ipapiData.region) ||
+            matchRegion(ipapiData.city) ||
+            matchRegion(ipapiData.region_code);
+          if (found) {
+            setRegion(found);
+            return;
+          }
+        }
+      }
+
+      const ipwho = await fetchWithTimeout("https://ipwho.is/");
+      if (!cancelled && ipwho?.success !== false && ipwho?.country_code === "IN") {
+        const found = matchRegion(ipwho.region) || matchRegion(ipwho.city);
+        if (found) {
+          setRegion(found);
+          return;
+        }
+      }
+
+      const ipinfo = await fetchWithTimeout("https://ipinfo.io/json");
+      if (!cancelled && ipinfo) {
+        const found = matchRegion(ipinfo.region) || matchRegion(ipinfo.city);
+        if (found) {
+          setRegion(found);
+          return;
+        }
+      }
+    };
+
+    runDetection();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const categories = ["All", "Haldi (In Stock)", "Coming Soon"];
 
@@ -44,20 +305,25 @@ export default function Home() {
     <div className="relative overflow-hidden bg-cream min-h-screen text-charcoal">
       <Hero />
 
-      {/* ---------------- PRODUCTS ---------------- */}
-      <section id="featured-harvest" className="section-pad relative overflow-hidden bg-cream">
+      {/* PRODUCTS */}
+      <section
+        id="kandhamal-haldi"
+        aria-label="Kandhamal Haldi Products"
+        className="section-pad relative overflow-hidden bg-cream"
+      >
         <div className="container-max relative z-10">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-semibold tracking-[0.25em] text-forest uppercase mb-3">
                 <Sparkles size={13} className="text-gold" />
-                {t?.home?.productsTitle || "Our Products"}
+                {t?.home?.productsTitle || "Pure Kandhamal Haldi"}
               </span>
               <h2 className="heading-lg text-forest mt-1">
-                {t?.home?.productsSub || "Small Batches, Big Aroma"}
+                {t?.home?.productsSub || "Pure Kandhamal Haldi, Packed in Small Batches"}
               </h2>
-              <p className="text-charcoal/70 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-                Ground in small batches. Every batch is lab tested.
+              <p className="text-charcoal/70 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+                Golden turmeric from Kandhamal, Odisha. Ground in small batches, packed in
+                Kendrapara, and tested at Kalyani Laboratories. Choose your pack size.
               </p>
             </div>
           </ScrollReveal>
@@ -88,8 +354,9 @@ export default function Home() {
             ))}
           </div>
 
-          <p className="mt-6 text-center text-xs text-charcoal/60">
-            All prices are MRP, inclusive of all taxes. Best before date is printed on every pouch.
+          <p className="mt-6 text-center text-xs text-charcoal/60 max-w-2xl mx-auto">
+            MRP inclusive of all taxes. Net quantity and best-before printed on every pouch.
+            Orders confirmed via WhatsApp.
           </p>
 
           <div className="mt-8 sm:mt-10 text-center">
@@ -97,32 +364,35 @@ export default function Home() {
               to="/products"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-forest/15 text-forest hover:text-gold-dark hover:border-gold text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md"
             >
-              <span>View All Products</span>
+              <span>View All Pack Sizes</span>
               <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ---------------- LAB SECTION ---------------- */}
+      {/* LAB REPORT */}
       <section
-        id="science-matrix"
+        id="lab-report"
+        aria-label="Kandhamal Haldi Lab Report"
         className="section-pad bg-forest-dark text-cream relative overflow-hidden border-y border-gold/25"
       >
         <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="container-max relative z-10 px-4 sm:px-6">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-2 border border-gold/30">
-                <Leaf size={13} />
-                Lab Tested
+                <FlaskConical size={13} />
+                Lab-Tested Batch • {LAB_REPORT?.batch || "SGM-HAL-001"}
               </span>
               <h2 className="heading-lg text-cream">
-                Every batch has a lab report online
+                Tested in a Lab. Reported in Public.
               </h2>
-              <p className="text-cream/75 text-sm sm:text-base mt-2 max-w-lg mx-auto">
-                Batch {LAB_REPORT?.batch || "SGM-HAL-001"} was tested at Kalyani Laboratories, Bhubaneswar. All tests for lead chromate, heavy metals, and aflatoxin passed.
+              <p className="text-cream/75 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+                Batch {LAB_REPORT?.batch || "SGM-HAL-001"} was tested at Kalyani Laboratories,
+                Bhubaneswar. FSSAI quality parameters passed — lead chromate, heavy metals, and
+                aflatoxin tests cleared.
               </p>
             </div>
           </ScrollReveal>
@@ -133,14 +403,14 @@ export default function Home() {
                 <div className="aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden border border-gold/30 relative shadow-2xl bg-forest">
                   <img
                     src={LAB_IMAGE}
-                    alt="Turmeric powder"
+                    alt="Kandhamal Haldi turmeric powder - Batch SGM-HAL-001"
                     className="w-full h-full object-cover object-center filter saturate-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest/20 to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 bg-forest-dark/80 backdrop-blur-md border border-white/10 rounded-xl p-3">
                     <div className="flex items-center gap-1.5 text-gold text-[10px] font-mono uppercase tracking-widest">
                       <MapPin size={11} />
-                      <span>Origin</span>
+                      <span>Sourcing Region</span>
                     </div>
                     <p className="text-xs sm:text-sm font-semibold text-cream mt-0.5">
                       Kandhamal, Odisha
@@ -151,22 +421,22 @@ export default function Home() {
 
               <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                 <div>
-                  <span className="text-xs italic font-serif text-gold block">Curcuma longa</span>
+                  <span className="text-xs italic font-serif text-gold block">
+                    Curcuma longa
+                  </span>
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold text-cream mt-1">
-                    Kandhamal Haldi (Turmeric)
+                    Kandhamal Haldi (Turmeric Powder)
                   </h3>
                 </div>
 
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
                   <div className="text-xs font-semibold uppercase tracking-wider text-gold mb-1">
-                    Details
+                    Aroma & Kitchen Use
                   </div>
                   <p className="text-cream/90 text-xs sm:text-sm leading-relaxed">
-                    Aroma: Deep, earthy fragrance of turmeric.
+                    Deep, earthy turmeric fragrance. Use in dal tadka, sabzi, curry, haldi doodh,
+                    and homemade achaar.
                   </p>
-                  <div className="text-[11px] text-cream/60 mt-2 pt-2 border-t border-white/10">
-                    <span className="text-gold font-medium">Where to use:</span> Dal tadka, sabzi, curry, haldi doodh, pickles.
-                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -210,7 +480,8 @@ export default function Home() {
                 )}
 
                 <p className="text-[11px] text-cream/50 leading-relaxed">
-                  Results are for the tested sample of Batch {LAB_REPORT?.batch || "SGM-HAL-001"}. Every new batch gets its own report.
+                  Results are for the tested sample of Batch{" "}
+                  {LAB_REPORT?.batch || "SGM-HAL-001"}. Every new batch gets its own report.
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -225,7 +496,7 @@ export default function Home() {
                     to="/quality"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-semibold text-cream border border-white/20 hover:bg-white/10 transition-all"
                   >
-                    <span>Original Lab Report</span>
+                    <span>View Original Lab Report</span>
                   </Link>
                 </div>
               </div>
@@ -234,8 +505,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- STORY ---------------- */}
-      <section className="section-pad bg-white relative overflow-hidden">
+      {/* TURMERIC USES (DYNAMIC REGION) */}
+      <section className="section-pad bg-cream relative overflow-hidden">
+        <div className="container-max relative z-10">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-semibold tracking-[0.25em] text-forest uppercase mb-3">
+                <Leaf size={13} className="text-gold" />
+                Everyday Kitchen Uses
+              </span>
+              <h2 className="heading-lg text-forest">{region.kitchenTitle}</h2>
+              <p className="text-charcoal/70 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+                {region.kitchenSubtitle}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {TURMERIC_USES.map((use, idx) => {
+              const Icon = use.icon;
+              return (
+                <ScrollReveal key={use.title} delay={idx * 0.1}>
+                  <div className="h-full bg-white rounded-3xl p-6 border border-forest/10 shadow-sm hover:shadow-lg transition-all">
+                    <div className="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-forest mb-4">
+                      <Icon size={22} />
+                    </div>
+                    <h3 className="font-playfair text-lg font-bold text-forest">
+                      {use.title}
+                    </h3>
+                    <p className="text-sm text-charcoal/70 mt-2 leading-relaxed">
+                      {use.text}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* OUR STORY */}
+      <section
+        id="about-shrikhetra"
+        aria-label="About Shrikhetra Gold Masala"
+        className="section-pad bg-white relative overflow-hidden"
+      >
         <div className="container-max">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5 relative">
@@ -245,7 +559,7 @@ export default function Home() {
                   <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border border-forest/10 bg-forest-dark">
                     <img
                       src={STORY_IMAGE}
-                      alt="Spices"
+                      alt="Kandhamal turmeric sourcing"
                       className="w-full h-full object-cover object-center filter saturate-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/30 to-transparent" />
@@ -270,15 +584,17 @@ export default function Home() {
                     {t?.home?.storyTitle || "Our Story"}
                   </span>
                   <h2 className="heading-lg text-forest mt-3.5 tracking-tight leading-tight">
-                    From Shrikhetra, with Shraddha
+                    Our Story: From Odisha to Your Kitchen
                   </h2>
                   <div className="w-14 h-1 bg-gold mt-4 mb-6 rounded-full" />
                   <div className="space-y-4 text-charcoal/80 leading-relaxed text-sm sm:text-base">
                     <p className="font-light">
-                      {t?.home?.storyPara1 || "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Gualsingh, Kendrapara. Turmeric comes from Kandhamal, and every batch is tested at Kalyani Laboratories, Bhubaneswar."}
+                      {t?.home?.storyPara1 ||
+                        "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Gualsingh, Kendrapara. Turmeric comes from Kandhamal, and every batch is tested at Kalyani Laboratories, Bhubaneswar."}
                     </p>
                     <p className="text-charcoal/70">
-                      {t?.home?.storyPara2 || "We write only what can be verified, ensuring transparency for your family's kitchen."}
+                      {t?.home?.storyPara2 ||
+                        "We write only what can be verified, ensuring transparency for your family's kitchen."}
                     </p>
                   </div>
                   <div className="mt-8 pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
@@ -303,16 +619,22 @@ export default function Home() {
       <ProcessSection />
       <LabSummary />
 
-      {/* ---------------- FINAL CTA ---------------- */}
-      <section className="py-16 sm:py-20 bg-forest-dark text-cream relative overflow-hidden border-t border-gold/30 text-center">
+      {/* FINAL CTA */}
+      <section
+        aria-label="Order Kandhamal Haldi on WhatsApp"
+        className="py-16 sm:py-20 bg-forest-dark text-cream relative overflow-hidden border-t border-gold/30 text-center"
+      >
         <div className="container-max relative z-10 max-w-3xl mx-auto px-4">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-4 border border-gold/30">
             <Sparkles size={13} />
             Kandhamal Haldi, With Batch Report
           </span>
-          <h2 className="heading-lg text-cream">Order Kandhamal Haldi Today</h2>
+          <h2 className="heading-lg text-cream">
+            Order Kandhamal Haldi Directly on WhatsApp
+          </h2>
           <p className="text-cream/75 text-sm sm:text-base mt-3 leading-relaxed">
-            Kandhamal turmeric, ground and packed in Kendrapara. The lab report for every batch is available on our website.
+            Kandhamal turmeric, ground and packed in Kendrapara. The lab report for every batch is
+            available on our website.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">

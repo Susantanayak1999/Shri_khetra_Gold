@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Globe, ChevronDown, Check, Leaf } from "lucide-react";
+import { Menu, X, Globe, ChevronDown, Check } from "lucide-react";
 import { SITE } from "../data/siteData";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -76,15 +76,17 @@ export default function Navbar() {
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
           aria-label={SITE.brand}
         >
-          <div
-            className={`w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              scrolled
-                ? "border-gold/70 bg-forest-dark/60 text-gold"
-                : "border-forest/65 bg-cream/80 text-forest"
-            }`}
+          <motion.div
+            whileHover={{ scale: 1.06 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="w-11 h-11 md:w-12 md:h-12 rounded-full overflow-hidden shrink-0 shadow-sm"
           >
-            <Leaf size={18} strokeWidth={1.6} />
-          </div>
+            <img
+              src="/images/brand_logo.webp"
+              alt={SITE.brand}
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
 
           <div className="flex flex-col">
             <span
@@ -118,7 +120,10 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Main Navigation">
+        <nav
+          className="hidden lg:flex items-center gap-6 xl:gap-7"
+          aria-label="Main Navigation"
+        >
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -160,7 +165,9 @@ export default function Navbar() {
               <span>{languages.find((l) => l.code === lang)?.label || "English"}</span>
               <ChevronDown
                 size={13}
-                className={`transition-transform duration-300 ${langOpen ? "rotate-180" : ""}`}
+                className={`transition-transform duration-300 ${
+                  langOpen ? "rotate-180" : ""
+                }`}
               />
             </button>
 
@@ -233,7 +240,10 @@ export default function Navbar() {
                 : "bg-cream/95 border-forest/15 text-charcoal"
             }`}
           >
-            <nav className="flex flex-col p-4 space-y-1" aria-label="Mobile Navigation">
+            <nav
+              className="flex flex-col p-4 space-y-1"
+              aria-label="Mobile Navigation"
+            >
               {navItems.map((item) => (
                 <NavLink
                   key={item.path}
