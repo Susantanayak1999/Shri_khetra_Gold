@@ -42,10 +42,11 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Updated order: Home → Story → Products → Quality → FAQ → Contact
   const navItems = [
     { name: t.nav.home, path: "/" },
-    { name: t.nav.products, path: "/products" },
     { name: t.nav.story, path: "/story" },
+    { name: t.nav.products, path: "/products" },
     { name: t.nav.quality, path: "/quality" },
     { name: t.nav.faq, path: "/faq" },
     { name: t.nav.contact, path: "/contact" },

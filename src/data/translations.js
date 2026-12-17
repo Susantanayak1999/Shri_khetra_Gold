@@ -1,15 +1,12 @@
-/* ------------------------------------------------------------------
-   Translations. The old brand name has been removed from all three
-   languages. English, Hindi and Odia say the same thing everywhere.
-   - Please have the Hindi and Odia lines read once by a native speaker
-     before launch.
-   - Keep the FSSAI lines only once the real FSSAI number is in the footer.
-------------------------------------------------------------------- */
 export const translations = {
   en: {
     nav: {
-      home: "Home", products: "Products", story: "Our Story & Process",
-      quality: "Quality & Lab Reports", faq: "FAQ", contact: "Contact / Order",
+      home: "Home",
+      products: "Products",
+      story: "Our Story & Process",
+      quality: "Quality & Lab Reports",
+      faq: "FAQ",
+      contact: "Contact / Order",
     },
     hero: {
       top: "Kandhamal · Odisha",
@@ -19,64 +16,92 @@ export const translations = {
         { title1: "From Kandhamal's Soil", title2: "to Your Kitchen." },
       ],
       desc: "Small batch. Single ingredient. Lab tested.",
-      badge1: "Lab Tested Batch", badge2: "Kandhamal Sourced", badge3: "Turmeric Only", badge4: "No Added Colour",
-      btnOrder: "Order on WhatsApp", btnLab: "View Lab Report", batch: "Batch SGM-HAL-001", lab: "Kalyani Labs",
-      product: "Kandhamal Haldi", photo: "Product photo", tested: "Lab Tested", pass: "Passes FSSAI quality parameters",
-    },
-    trust: {
-      lab: "Lab Tested Batch", fssai: "FSSAI Registered", source: "Kandhamal Sourced", shield: "Single Ingredient",
+      badge1: "Lab Tested Batch",
+      badge2: "Kandhamal Sourced",
+      badge3: "Turmeric Only",
+      badge4: "No Added Colour",
+      btnOrder: "Order on WhatsApp",
+      btnLab: "View Lab Report",
+      tested: "Lab Tested",
+      batch: "Batch SGM-HAL-001",
+      lab: "Kalyani Labs",
+      pass: "Passes FSSAI quality parameters",
+      product: "Kandhamal Haldi",
     },
     home: {
-      productsTitle: "Our Products", productsSub: "Small Batches, Kandhamal Haldi",
+      productsTitle: "Our Products",
+      productsSub: "Small Batches, Kandhamal Haldi",
+      productsDesc:
+        "Golden turmeric from Kandhamal, Odisha. Ground in small batches, packed in Kendrapara, and tested at Kalyani Laboratories. Choose your pack size.",
+      catAll: "All",
+      catLive: "Haldi (In Stock)",
+      catSoon: "Coming Soon",
+      priceNote:
+        "MRP inclusive of all taxes. Net quantity and best-before printed on every pouch. Orders confirmed via WhatsApp.",
+      viewAll: "View All Pack Sizes",
+
+      labBadge: "Lab-Tested Batch",
+      labTitle: "Tested in a Lab. Reported in Public.",
+      labDesc:
+        "Batch SGM-HAL-001 was tested at Kalyani Laboratories, Bhubaneswar. FSSAI quality parameters passed — lead chromate, heavy metals, and aflatoxin tests cleared.",
+      originLabel: "Sourcing Region",
+      origin: "Kandhamal, Odisha",
+      productName: "Kandhamal Haldi (Turmeric Powder)",
+      aromaLabel: "Aroma & Kitchen Use",
+      aromaText:
+        "Deep, earthy turmeric fragrance. Use in dal tadka, sabzi, curry, haldi doodh, and homemade achaar.",
+      curcuminLabel: "Curcuminoid",
+      curcuminNote: "Lab Tested",
+      qualityLabel: "Quality",
+      leadChromateLabel: "Lead chromate",
+      reportNo: "Report No.",
+      reportDate: "Report Date",
+      resultNote:
+        "Results are for the tested sample of Batch SGM-HAL-001. Every new batch gets its own report.",
+      shopThisBatch: "Shop This Batch",
+      viewOriginalReport: "View Original Lab Report",
+
+      usesBadge: "Everyday Kitchen Uses",
+      usesTitle: "How Indian Kitchens Use Haldi Every Day",
+      usesSub:
+        "One single ingredient — used across everyday meals, traditional drinks, and homemade pickles.",
+      use1Title: "Everyday Cooking",
+      use1Text: "Dal tadka, sabzi, curry, and rice — natural golden colour and warm earthy flavour.",
+      use2Title: "Haldi Doodh",
+      use2Text: "A comforting golden turmeric milk for cold evenings and family routines.",
+      use3Title: "Pickles & Marinades",
+      use3Text: "Deep, authentic Kandhamal aroma for homemade achaar and spice blends.",
+      use4Title: "Kitchen Staple",
+      use4Text: "A single-ingredient turmeric used daily across Indian households.",
+
       storyTitle: "Our Story",
-      storyPara1: "We are a small home-scale business from Kendrapara, Odisha. Our turmeric comes from Kandhamal, and our first batch, SGM-HAL-001, was tested at Kalyani Laboratories, Bhubaneswar.",
+      storyHeading: "Our Story: From Odisha to Your Kitchen",
+      storyPara1:
+        "We are a small home-scale business from Kendrapara, Odisha. Our turmeric comes from Kandhamal, and our first batch, SGM-HAL-001, was tested at Kalyani Laboratories, Bhubaneswar.",
       storyPara2: "We write only what we can show proof for.",
-      storyBtn: "Read Our Full Story", storyImage: "Story photo"
+      storyBtn: "Read Our Full Story",
+      storyImage: "Story photo",
+
+      ctaBadge: "Kandhamal Haldi, With Batch Report",
+      ctaTitle: "Order Kandhamal Haldi Directly on WhatsApp",
+      ctaDesc:
+        "Kandhamal turmeric, ground and packed in Kendrapara. The lab report for every batch is available on our website.",
+      ctaOrder: "Order on WhatsApp",
+      ctaReport: "View Lab Report",
+      ctaBullet1: "Batch number on every pouch",
+      ctaBullet2: "Lab report online",
+      ctaBullet3: "Talk directly to the owner",
     },
-    process: {
-      subtitle: "Our Process", title: "From Kandhamal to Your Kitchen", desc: "Every step in small batches, with a batch number on every pouch.",
-      s1t: "Sourcing", s1d: "Haldi from Kandhamal, Odisha, bought through a local cooperative.",
-      s2t: "Cleaning", s2d: "Sorted and cleaned by hand in small batches.",
-      s3t: "Grinding", s3d: "Ground at a local mill in small batches.",
-      s4t: "Packing", s4d: "Packed in Kendrapara. Every pouch carries a batch number."
-    },
-    products: {
-      title: "Our Products", subtitle: "Small Batches, Kandhamal Haldi", comingSoon: "COMING SOON", orderNow: "Order Now",
-      haldi: "Kandhamal Haldi", mirchi: "Chilli Powder", garam: "Garam Masala", dhania: "Dhania Powder", jeera: "Jeera Powder", giftbox: "Gift Box",
-      haldiDesc: "Single ingredient: turmeric. Sourced from Kandhamal, Odisha. Ground in small batches at a local mill.",
-      mirchiDesc: "Lal mirchi powder, jald aa raha hai.",
-      garamDesc: "Garam masala. Launching soon.",
-      dhaniaDesc: "Coriander powder. Launching soon.",
-      jeeraDesc: "Cumin powder. Launching soon.",
-      giftboxDesc: "Gift box. Launching soon.",
-      availableSoon: "Coming soon. We will announce it on WhatsApp.",
-      allProducts: "All Products", allProductsDesc: "Only turmeric is currently in stock. Other spices are planned.",
-      details: "Details", ingredients: "Ingredients", addedColor: "Added Colour", addedPreservative: "Added Preservative", sourced: "Sourced", processing: "Processing", batch: "Batch", lab: "Lab", price: "Price", viewReport: "View Lab Report (PDF)"
-    },
-    faqs: {
-      title: "Your Questions, Answered", desc: "Everything you need to know about where our haldi comes from, how it is tested, and how to order.",
-      q1: "Is your turmeric organic?", a1: "No. We don't claim 'organic', because we don't have the certificate. We only claim what you can check yourself: haldi from Kandhamal, Odisha, and a lab report you can open right now.",
-      q2: "Has colour been added to the turmeric?", a2: "Our turmeric has one ingredient: haldi. Batch SGM-HAL-001 was tested for lead chromate, a yellow colour sometimes added to turmeric, and it was Not Detected. You can read the original report on our Quality page.",
-      q3: "Where do you deliver?", a3: "We are based in Kendrapara, Odisha, and take orders on WhatsApp. Send your address and PIN code on WhatsApp, and we will confirm if we can deliver, the delivery charge and the number of days.",
-      q4: "What is the curcumin percentage?", a4: "According to the lab report, curcuminoid is 2.20% (FSSAI minimum is 2.0%), so the batch meets the FSSAI minimum. We do not claim 'high curcumin'.",
-      q5: "Do you have FSSAI registration?", a5: "Yes. Our FSSAI registration number is in the footer of every page. You can check it yourself at foscos.fssai.gov.in.",
-      q6: "What is the batch number?", a6: "Current batch: SGM-HAL-001, tested at Kalyani Laboratories, Bhubaneswar. The number is printed on the back of your pouch. Enter it on the Quality page to find its report."
-    },
-    quality: {
-      title: "Lab Test Results", desc: "Here are the test results for our first batch, SGM-HAL-001, from Kalyani Laboratories, Bhubaneswar. You can download the original report.",
-      keyFindings: "Key Findings", curcuminoid: "Curcuminoid Level", leadChromate: "Lead Chromate", overallResult: "Overall Result", reportDate: "Report Date",
-      testsPerformed: "Tests Conducted", notTested: "Not Tested", reportTitle: "Lab Report Summary", reportDesc: "Download the report issued by Kalyani Laboratories, Bhubaneswar for Batch SGM-HAL-001.", downloadReport: "Download Original Report (PDF)",
-      notesTitle: "What we promise, and what we don't claim", note1: "We don't claim 'high curcumin'. We only state what our lab report shows.", note2: "We don't claim organic or health benefits. We sell turmeric with a single ingredient: turmeric.", note3: "Curcuminoid: 2.20%. The FSSAI minimum is 2.0%. We show you the real number.", note4: "We will add shelf-life information here once we have a lab report for it."
-    },
-    footer: {
-      desc: "Homemade-scale, small batch spice business from Kendrapara, Odisha. Turmeric sourced from Kandhamal. Lab-tested at Kalyani Laboratories, Bhubaneswar.",
-      pages: "Pages", connect: "Connect", orderInfo: "Orders via WhatsApp. Delivery details confirmed on WhatsApp.", rights: "All rights reserved.", made: "Made in Kendrapara, Odisha · Batch SGM-HAL-001"
-    }
   },
+
   hi: {
     nav: {
-      home: "होम", products: "उत्पाद", story: "हमारी कहानी और प्रक्रिया",
-      quality: "गुणवत्ता और लैब रिपोर्ट", faq: "सामान्य प्रश्न", contact: "संपर्क / ऑर्डर",
+      home: "होम",
+      products: "उत्पाद",
+      story: "हमारी कहानी और प्रक्रिया",
+      quality: "गुणवत्ता और लैब रिपोर्ट",
+      faq: "सामान्य प्रश्न",
+      contact: "संपर्क / ऑर्डर",
     },
     hero: {
       top: "कंधमाल · ओडिशा",
@@ -86,64 +111,92 @@ export const translations = {
         { title1: "कंधमाल की मिट्टी से", title2: "आपकी रसोई तक।" },
       ],
       desc: "छोटे बैच। एक ही सामग्री। लैब में जाँची हुई।",
-      badge1: "लैब टेस्टेड बैच", badge2: "कंधमाल से प्राप्त", badge3: "सिर्फ़ हल्दी", badge4: "कोई रंग नहीं मिलाया",
-      btnOrder: "व्हाट्सएप पर ऑर्डर करें", btnLab: "लैब रिपोर्ट देखें", batch: "बैच SGM-HAL-001", lab: "कल्याणी लैब्स",
-      product: "कंधमाल हल्दी", photo: "उत्पाद की फोटो", tested: "लैब टेस्टेड", pass: "FSSAI गुणवत्ता मापदंड पास",
-    },
-    trust: {
-      lab: "लैब टेस्टेड बैच", fssai: "FSSAI पंजीकृत", source: "कंधमाल से प्राप्त", shield: "एक ही सामग्री",
+      badge1: "लैब टेस्टेड बैच",
+      badge2: "कंधमाल से प्राप्त",
+      badge3: "सिर्फ़ हल्दी",
+      badge4: "कोई रंग नहीं मिलाया",
+      btnOrder: "व्हाट्सएप पर ऑर्डर करें",
+      btnLab: "लैब रिपोर्ट देखें",
+      tested: "लैब टेस्टेड",
+      batch: "बैच SGM-HAL-001",
+      lab: "कल्याणी लैब्स",
+      pass: "FSSAI गुणवत्ता मापदंड पास",
+      product: "कंधमाल हल्दी",
     },
     home: {
-      productsTitle: "हमारे उत्पाद", productsSub: "छोटे बैच, कंधमाल की हल्दी",
+      productsTitle: "हमारे उत्पाद",
+      productsSub: "छोटे बैच, कंधमाल की हल्दी",
+      productsDesc:
+        "कंधमाल, ओडिशा की सुनहरी हल्दी। छोटे बैच में पिसी, केंद्रपाड़ा में पैक, और कल्याणी लैबोरेटरीज़ में जाँची हुई। अपना पैक साइज़ चुनें।",
+      catAll: "सभी",
+      catLive: "हल्दी (स्टॉक में)",
+      catSoon: "जल्द आ रहा है",
+      priceNote:
+        "MRP में सभी कर शामिल। नेट क्वांटिटी और बेस्ट-बिफोर हर पाउच पर छपा है। ऑर्डर व्हाट्सएप पर कन्फर्म होते हैं।",
+      viewAll: "सभी पैक साइज़ देखें",
+
+      labBadge: "लैब-टेस्टेड बैच",
+      labTitle: "लैब में जाँचा। रिपोर्ट सार्वजनिक।",
+      labDesc:
+        "बैच SGM-HAL-001 की जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई। FSSAI गुणवत्ता मापदंड पास — लेड क्रोमेट, भारी धातु और एफ्लाटॉक्सिन की जाँच पास।",
+      originLabel: "सोर्सिंग क्षेत्र",
+      origin: "कंधमाल, ओडिशा",
+      productName: "कंधमाल हल्दी (हल्दी पाउडर)",
+      aromaLabel: "खुशबू और रसोई में उपयोग",
+      aromaText:
+        "गहरी, मिट्टी जैसी हल्दी की खुशबू। दाल तड़का, सब्ज़ी, करी, हल्दी दूध और घर के अचार में उपयोग करें।",
+      curcuminLabel: "कर्क्यूमिनॉइड",
+      curcuminNote: "लैब टेस्टेड",
+      qualityLabel: "गुणवत्ता",
+      leadChromateLabel: "लेड क्रोमेट",
+      reportNo: "रिपोर्ट नं.",
+      reportDate: "रिपोर्ट तारीख",
+      resultNote:
+        "परिणाम बैच SGM-HAL-001 के जाँचे गए सैंपल के हैं। हर नए बैच की अपनी रिपोर्ट होगी।",
+      shopThisBatch: "यह बैच खरीदें",
+      viewOriginalReport: "मूल लैब रिपोर्ट देखें",
+
+      usesBadge: "रोज़ की रसोई में उपयोग",
+      usesTitle: "भारतीय रसोई में हल्दी का रोज़ का उपयोग",
+      usesSub:
+        "एक ही सामग्री — रोज़ के खाने, पारंपरिक पेय और घर के अचार में।",
+      use1Title: "रोज़ की कुकिंग",
+      use1Text: "दाल तड़का, सब्ज़ी, करी और चावल — प्राकृतिक सुनहरा रंग और गर्म मिट्टी जैसा स्वाद।",
+      use2Title: "हल्दी दूध",
+      use2Text: "ठंडी शामों और परिवार के रूटीन के लिए एक आरामदायक गर्म हल्दी दूध।",
+      use3Title: "अचार और मैरिनेड",
+      use3Text: "घर के अचार और मसालों के मिश्रण के लिए गहरी, असली कंधमाल खुशबू।",
+      use4Title: "रसोई की ज़रूरत",
+      use4Text: "भारतीय घरों में रोज़ इस्तेमाल होने वाली एक-सामग्री हल्दी।",
+
       storyTitle: "हमारी कहानी",
-      storyPara1: "हम गुअलसिंह, केंद्रपाड़ा, ओडिशा का एक छोटा घरेलू व्यवसाय हैं। हमारी हल्दी कंधमाल से आती है, और हमारे पहले बैच SGM-HAL-001 की जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई।",
+      storyHeading: "हमारी कहानी: ओडिशा से आपकी रसोई तक",
+      storyPara1:
+        "हम गुअलसिंह, केंद्रपाड़ा, ओडिशा का एक छोटा घरेलू व्यवसाय हैं। हमारी हल्दी कंधमाल से आती है, और हमारे पहले बैच SGM-HAL-001 की जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई।",
       storyPara2: "हम सिर्फ़ वही लिखते हैं जिसका हमारे पास प्रमाण है।",
-      storyBtn: "हमारी कहानी पढ़ें", storyImage: "कहानी की फोटो"
+      storyBtn: "हमारी कहानी पढ़ें",
+      storyImage: "कहानी की फोटो",
+
+      ctaBadge: "कंधमाल हल्दी, बैच रिपोर्ट के साथ",
+      ctaTitle: "कंधमाल हल्दी सीधे व्हाट्सएप पर ऑर्डर करें",
+      ctaDesc:
+        "कंधमाल की हल्दी, केंद्रपाड़ा में पिसी और पैक हुई। हर बैच की लैब रिपोर्ट हमारी वेबसाइट पर उपलब्ध है।",
+      ctaOrder: "व्हाट्सएप पर ऑर्डर करें",
+      ctaReport: "लैब रिपोर्ट देखें",
+      ctaBullet1: "हर पाउच पर बैच नंबर",
+      ctaBullet2: "लैब रिपोर्ट ऑनलाइन",
+      ctaBullet3: "सीधे मालिक से बात करें",
     },
-    process: {
-      subtitle: "हमारी प्रक्रिया", title: "कंधमाल से आपकी रसोई तक", desc: "हर कदम छोटे बैच में। हर पाउच पर बैच नंबर।",
-      s1t: "सोर्सिंग", s1d: "कंधमाल से हल्दी, स्थानीय सहकारी समिति के माध्यम से खरीदी गई।",
-      s2t: "सफाई", s2d: "छोटे बैचों में हाथ से छांटा और साफ किया जाता है।",
-      s3t: "पिसाई", s3d: "छोटे बैचों में स्थानीय मिल में पिसा जाता है।",
-      s4t: "पैकिंग", s4d: "केंद्रपाड़ा में पैक। हर पाउच पर बैच नंबर।"
-    },
-    products: {
-      title: "हमारे उत्पाद", subtitle: "छोटे बैच, कंधमाल की हल्दी", comingSoon: "जल्द आ रहा है", orderNow: "अभी ऑर्डर करें",
-      haldi: "कंधमाल हल्दी", mirchi: "मिर्ची पाउडर", garam: "गरम मसाला", dhania: "धनिया पाउडर", jeera: "जीरा पाउडर", giftbox: "गिफ्ट बॉक्स",
-      haldiDesc: "सामग्री: केवल हल्दी। कंधमाल, ओडिशा से। छोटे बैच में स्थानीय मिल में पिसी।",
-      mirchiDesc: "लाल मिर्च पाउडर - जल्द आ रहा है।",
-      garamDesc: "गरम मसाला - जल्द आ रहा है।",
-      dhaniaDesc: "धनिया पाउडर - जल्द आ रहा है।",
-      jeeraDesc: "जीरा पाउडर - जल्द आ रहा है।",
-      giftboxDesc: "गिफ्ट बॉक्स - जल्द आ रहा है।",
-      availableSoon: "जल्द आ रहा है। हम व्हाट्सएप पर बताएँगे।",
-      allProducts: "सभी उत्पाद", allProductsDesc: "वर्तमान में केवल हल्दी स्टॉक में है।",
-      details: "विवरण", ingredients: "सामग्री", addedColor: "अतिरिक्त रंग", addedPreservative: "अतिरिक्त प्रिजर्वेटिव", sourced: "स्रोत", processing: "प्रसंस्करण", batch: "बैच", lab: "लैब", price: "मूल्य", viewReport: "लैब रिपोर्ट देखें (PDF)"
-    },
-    faqs: {
-      title: "आपके सवाल", desc: "हमारी हल्दी कहाँ से आती है, उसकी जाँच कैसे होती है और ऑर्डर कैसे करें, यहाँ जानें।",
-      q1: "क्या आपकी हल्दी ऑर्गेनिक है?", a1: "नहीं। हमारे पास ऑर्गेनिक का प्रमाणपत्र नहीं है, इसलिए हम 'ऑर्गेनिक' का दावा नहीं करते। हम सिर्फ़ वही कहते हैं जो आप खुद जाँच सकते हैं: कंधमाल, ओडिशा की हल्दी और एक लैब रिपोर्ट जो आप अभी खोलकर देख सकते हैं।",
-      q2: "क्या हल्दी में रंग मिलाया गया है?", a2: "हमारी हल्दी में एक ही सामग्री है: हल्दी। बैच SGM-HAL-001 की लेड क्रोमेट (हल्दी में कभी-कभी मिलाया जाने वाला पीला रंग) के लिए जाँच हुई, और परिणाम 'नहीं मिला' रहा। मूल रिपोर्ट हमारे क्वालिटी पेज पर देखें।",
-      q3: "आप कहाँ डिलीवरी करते हैं?", a3: "हम केंद्रपाड़ा, ओडिशा में हैं और ऑर्डर व्हाट्सएप पर लेते हैं। अपना पता और पिन कोड व्हाट्सएप पर भेजें, हम बताएँगे कि डिलीवरी हो सकती है या नहीं, कितना शुल्क लगेगा और कितने दिन लगेंगे।",
-      q4: "कर्क्यूमिन प्रतिशत क्या है?", a4: "लैब रिपोर्ट के अनुसार कर्क्यूमिनॉइड 2.20% है (FSSAI न्यूनतम 2.0%), यानी यह बैच FSSAI का न्यूनतम मानक पूरा करता है। हम 'उच्च कर्क्यूमिन' का दावा नहीं करते।",
-      q5: "क्या आपके पास FSSAI पंजीकरण है?", a5: "हाँ। हमारा FSSAI पंजीकरण नंबर हर पेज के फूटर में दिया है। आप इसे foscos.fssai.gov.in पर खुद जाँच सकते हैं।",
-      q6: "बैच नंबर क्या है?", a6: "वर्तमान बैच: SGM-HAL-001, जिसकी जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई। नंबर आपके पाउच के पीछे छपा है। क्वालिटी पेज पर यह नंबर डालकर उसकी रिपोर्ट देखें।"
-    },
-    quality: {
-      title: "लैब टेस्ट के परिणाम", desc: "कल्याणी लैबोरेटरीज़, भुवनेश्वर से हमारे पहले बैच SGM-HAL-001 के परिणाम। मूल रिपोर्ट डाउनलोड करके देखें।",
-      keyFindings: "मुख्य निष्कर्ष", curcuminoid: "कर्क्यूमिनॉइड स्तर", leadChromate: "लेड क्रोमेट", overallResult: "समग्र परिणाम", reportDate: "रिपोर्ट की तारीख",
-      testsPerformed: "किए गए परीक्षण", notTested: "परीक्षण नहीं किया गया", reportTitle: "लैब रिपोर्ट सारांश", reportDesc: "कल्याणी लैबोरेटरीज़, भुवनेश्वर द्वारा बैच SGM-HAL-001 के लिए जारी रिपोर्ट डाउनलोड करें।", downloadReport: "मूल रिपोर्ट डाउनलोड करें (PDF)",
-      notesTitle: "हम क्या वादा करते हैं, और क्या दावा नहीं करते", note1: "हम 'उच्च कर्क्यूमिन' का दावा नहीं करते।", note2: "हम ऑर्गेनिक या स्वास्थ्य लाभों का दावा नहीं करते।", note3: "कर्क्यूमिनॉइड: 2.20% (FSSAI न्यूनतम 2.0%)।", note4: "शेल्फ-लाइफ की लैब रिपोर्ट मिलने पर यहाँ जोड़ी जाएगी।"
-    },
-    footer: {
-      desc: "केंद्रपाड़ा, ओडिशा से छोटा घरेलू व्यवसाय। हल्दी कंधमाल से। कल्याणी लैबोरेटरीज़, भुवनेश्वर में लैब-टेस्टेड।",
-      pages: "पेज", connect: "संपर्क", orderInfo: "व्हाट्सएप पर ऑर्डर।", rights: "सर्वाधिकार सुरक्षित।", made: "केंद्रपाड़ा, ओडिशा में निर्मित · SGM-HAL-001"
-    }
   },
+
   or: {
     nav: {
-      home: "ମୂଳପୃଷ୍ଠା", products: "ଉତ୍ପାଦ", story: "ଆମର କାହାଣୀ ଏବଂ ପ୍ରକ୍ରିୟା",
-      quality: "ଗୁଣବତ୍ତା ଏବଂ ଲାବୋରେଟୋରୀ ରିପୋର୍ଟ", faq: "ସାଧାରଣ ପ୍ରଶ୍ନ", contact: "ଯୋଗାଯୋଗ / ଅର୍ଡର",
+      home: "ମୂଳପୃଷ୍ଠା",
+      products: "ଉତ୍ପାଦ",
+      story: "ଆମର କାହାଣୀ ଏବଂ ପ୍ରକ୍ରିୟା",
+      quality: "ଗୁଣବତ୍ତା ଏବଂ ଲାବୋରେଟୋରୀ ରିପୋର୍ଟ",
+      faq: "ସାଧାରଣ ପ୍ରଶ୍ନ",
+      contact: "ଯୋଗାଯୋଗ / ଅର୍ଡର",
     },
     hero: {
       top: "କନ୍ଧମାଳ · ଓଡ଼ିଶା",
@@ -153,58 +206,81 @@ export const translations = {
         { title1: "କନ୍ଧମାଳ ମାଟିରୁ", title2: "ଆପଣଙ୍କ ରୋଷେଇ ଘର ପର୍ଯ୍ୟନ୍ତ।" },
       ],
       desc: "ଛୋଟ ବ୍ୟାଚ୍। କେବଳ ଗୋଟିଏ ଉପାଦାନ। ଲାବ୍‌ରେ ପରୀକ୍ଷିତ।",
-      badge1: "ଲାବ୍ ପରୀକ୍ଷିତ ବ୍ୟାଚ୍", badge2: "କନ୍ଧମାଳରୁ", badge3: "କେବଳ ହଳଦୀ", badge4: "ରଙ୍ଗ ମିଶାଯାଇ ନାହିଁ",
-      btnOrder: "ହ୍ଵାଟସଆପରେ ଅର୍ଡର କରନ୍ତୁ", btnLab: "ଲାବ୍ ରିପୋର୍ଟ ଦେଖନ୍ତୁ", batch: "ବ୍ୟାଚ୍ SGM-HAL-001", lab: "କଲ୍ୟାଣୀ ଲାବ୍ସ",
-      product: "କନ୍ଧମାଳ ହଳଦୀ", photo: "ଉତ୍ପାଦର ଫଟୋ", tested: "ଲାବ୍ ପରୀକ୍ଷିତ", pass: "FSSAI ଗୁଣବତ୍ତା ମାନଦଣ୍ଡ ପାସ୍",
-    },
-    trust: {
-      lab: "ଲାବ୍ ପରୀକ୍ଷିତ", fssai: "FSSAI ପଞ୍ଜୀକୃତ", source: "କନ୍ଧମାଳରୁ", shield: "କେବଳ ଗୋଟିଏ ଉପାଦାନ",
+      badge1: "ଲାବ୍ ପରୀକ୍ଷିତ ବ୍ୟାଚ୍",
+      badge2: "କନ୍ଧମାଳରୁ",
+      badge3: "କେବଳ ହଳଦୀ",
+      badge4: "ରଙ୍ଗ ମିଶାଯାଇ ନାହିଁ",
+      btnOrder: "ହ୍ଵାଟସଆପରେ ଅର୍ଡର କରନ୍ତୁ",
+      btnLab: "ଲାବ୍ ରିପୋର୍ଟ ଦେଖନ୍ତୁ",
+      tested: "ଲାବ୍ ପରୀକ୍ଷିତ",
+      batch: "ବ୍ୟାଚ୍ SGM-HAL-001",
+      lab: "କଲ୍ୟାଣୀ ଲାବ୍ସ",
+      pass: "FSSAI ଗୁଣବତ୍ତା ମାନଦଣ୍ଡ ପାସ୍",
+      product: "କନ୍ଧମାଳ ହଳଦୀ",
     },
     home: {
-      productsTitle: "ଆମର ଉତ୍ପାଦ", productsSub: "ଛୋଟ ବ୍ୟାଚ୍, କନ୍ଧମାଳ ହଳଦୀ",
+      productsTitle: "ଆମର ଉତ୍ପାଦ",
+      productsSub: "ଛୋଟ ବ୍ୟାଚ୍, କନ୍ଧମାଳ ହଳଦୀ",
+      productsDesc:
+        "କନ୍ଧମାଳ, ଓଡ଼ିଶାର ସୁନେଲି ହଳଦୀ। ଛୋଟ ବ୍ୟାଚ୍‌ରେ ପିସା, କେନ୍ଦ୍ରାପଡ଼ାରେ ପ୍ୟାକ୍, ଏବଂ କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷିତ। ଆପଣଙ୍କ ପ୍ୟାକ୍ ସାଇଜ୍ ବାଛନ୍ତୁ।",
+      catAll: "ସମସ୍ତ",
+      catLive: "ହଳଦୀ (ଷ୍ଟକ୍‌ରେ)",
+      catSoon: "ଶୀଘ୍ର ଆସୁଛି",
+      priceNote:
+        "MRPରେ ସମସ୍ତ ଟ୍ୟାକ୍ସ ଅନ୍ତର୍ଭୁକ୍ତ। ନେଟ୍ ପରିମାଣ ଓ ବେଷ୍ଟ-ବିଫୋର୍ ପ୍ରତ୍ୟେକ ପାଉଚ୍‌ରେ ଛପା ଅଛି। ଅର୍ଡର ହ୍ଵାଟସଆପ୍‌ରେ ନିଶ୍ଚିତ ହୁଏ।",
+      viewAll: "ସମସ୍ତ ପ୍ୟାକ୍ ସାଇଜ୍ ଦେଖନ୍ତୁ",
+
+      labBadge: "ଲାବ୍-ପରୀକ୍ଷିତ ବ୍ୟାଚ୍",
+      labTitle: "ଲାବ୍‌ରେ ପରୀକ୍ଷିତ। ରିପୋର୍ଟ ସାର୍ବଜନୀନ।",
+      labDesc:
+        "ବ୍ୟାଚ୍ SGM-HAL-001 କୁ ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷା କରାଯାଇଛି। FSSAI ଗୁଣବତ୍ତା ମାନଦଣ୍ଡ ପାସ୍ — ଲେଡ୍ କ୍ରୋମେଟ୍, ଭାରୀ ଧାତୁ ଓ ଆଫ୍ଲାଟକ୍ସିନ୍ ପରୀକ୍ଷା ପାସ୍।",
+      originLabel: "ଉତ୍ସ ଅଞ୍ଚଳ",
+      origin: "କନ୍ଧମାଳ, ଓଡ଼ିଶା",
+      productName: "କନ୍ଧମାଳ ହଳଦୀ (ହଳଦୀ ଗୁଣ୍ଡ)",
+      aromaLabel: "ସୁଗନ୍ଧ ଓ ରୋଷେଇ ବ୍ୟବହାର",
+      aromaText:
+        "ଗଭୀର, ମାଟି ପରି ହଳଦୀ ସୁଗନ୍ଧ। ଡାଲ୍ ତଡ଼କା, ପରିବା, ତରକାରୀ, ହଳଦୀ କ୍ଷୀର ଓ ଘରୋଇ ଆଚାରରେ ବ୍ୟବହାର କରନ୍ତୁ।",
+      curcuminLabel: "କର୍କୁମିନଏଡ୍",
+      curcuminNote: "ଲାବ୍ ପରୀକ୍ଷିତ",
+      qualityLabel: "ଗୁଣବତ୍ତା",
+      leadChromateLabel: "ଲେଡ୍ କ୍ରୋମେଟ୍",
+      reportNo: "ରିପୋର୍ଟ ନଂ.",
+      reportDate: "ରିପୋର୍ଟ ତାରିଖ",
+      resultNote:
+        "ଫଳାଫଳ ବ୍ୟାଚ୍ SGM-HAL-001 ର ପରୀକ୍ଷିତ ନମୁନା ପାଇଁ। ପ୍ରତ୍ୟେକ ନୂଆ ବ୍ୟାଚ୍‌ର ନିଜସ୍ୱ ରିପୋର୍ଟ ରହିବ।",
+      shopThisBatch: "ଏହି ବ୍ୟାଚ୍ କିଣନ୍ତୁ",
+      viewOriginalReport: "ମୂଳ ଲାବ୍ ରିପୋର୍ଟ ଦେଖନ୍ତୁ",
+
+      usesBadge: "ଦୈନନ୍ଦିନ ରୋଷେଇ ବ୍ୟବହାର",
+      usesTitle: "ଭାରତୀୟ ରୋଷେଇରେ ହଳଦୀର ଦୈନନ୍ଦିନ ବ୍ୟବହାର",
+      usesSub:
+        "ଏକ ଉପାଦାନ — ଦୈନନ୍ଦିନ ଖାଦ୍ୟ, ପାରମ୍ପରିକ ପାନୀୟ ଓ ଘରୋଇ ଆଚାରରେ।",
+      use1Title: "ଦୈନନ୍ଦିନ ରନ୍ଧନ",
+      use1Text: "ଡାଲ୍ ତଡ଼କା, ପରିବା, ତରକାରୀ ଓ ଭାତ — ପ୍ରାକୃତିକ ସୁନେଲି ରଙ୍ଗ ଓ ଉଷ୍ମ ମାଟିଆ ସ୍ୱାଦ।",
+      use2Title: "ହଳଦୀ କ୍ଷୀର",
+      use2Text: "ଶୀତ ସନ୍ଧ୍ୟା ଓ ପରିବାର ଦିନଚର୍ଯ୍ୟା ପାଇଁ ଏକ ଆରାମଦାୟକ ସୁନେଲି ହଳଦୀ କ୍ଷୀର।",
+      use3Title: "ଆଚାର ଓ ମାରିନେଡ୍",
+      use3Text: "ଘରୋଇ ଆଚାର ଓ ମସଲା ମିଶ୍ରଣ ପାଇଁ ଗଭୀର, ପ୍ରକୃତ କନ୍ଧମାଳ ସୁଗନ୍ଧ।",
+      use4Title: "ରୋଷେଇର ମୂଳ ଉପାଦାନ",
+      use4Text: "ଭାରତୀୟ ଘରେ ଦୈନନ୍ଦିନ ବ୍ୟବହୃତ ଏକ-ଉପାଦାନ ହଳଦୀ।",
+
       storyTitle: "ଆମର କାହାଣୀ",
-      storyPara1: "ଆମେ କେନ୍ଦ୍ରାପଡ଼ାର ଏକ ଛୋଟ ଘରୋଇ ବ୍ୟବସାୟ। ଆମର ହଳଦୀ କନ୍ଧମାଳରୁ ଆସେ, ଏବଂ ଆମର ପ୍ରଥମ ବ୍ୟାଚ୍ SGM-HAL-001 ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷା ହୋଇଛି।",
+      storyHeading: "ଆମର କାହାଣୀ: ଓଡ଼ିଶାରୁ ଆପଣଙ୍କ ରୋଷେଇ ଘର ପର୍ଯ୍ୟନ୍ତ",
+      storyPara1:
+        "ଆମେ ଗୁଆଲସିଂ, କେନ୍ଦ୍ରାପଡ଼ା, ଓଡ଼ିଶାର ଏକ ଛୋଟ ଘରୋଇ ବ୍ୟବସାୟ। ଆମର ହଳଦୀ କନ୍ଧମାଳରୁ ଆସେ, ଏବଂ ଆମର ପ୍ରଥମ ବ୍ୟାଚ୍ SGM-HAL-001 ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷା ହୋଇଛି।",
       storyPara2: "ଆମେ କେବଳ ସେତିକି ଲେଖୁ, ଯାହାର ପ୍ରମାଣ ଆମ ପାଖରେ ଅଛି।",
-      storyBtn: "ଆମର କାହାଣୀ ପଢ଼ନ୍ତୁ", storyImage: "କାହାଣୀର ଫଟୋ"
+      storyBtn: "ଆମର କାହାଣୀ ପଢ଼ନ୍ତୁ",
+      storyImage: "କାହାଣୀର ଫଟୋ",
+
+      ctaBadge: "କନ୍ଧମାଳ ହଳଦୀ, ବ୍ୟାଚ୍ ରିପୋର୍ଟ ସହିତ",
+      ctaTitle: "କନ୍ଧମାଳ ହଳଦୀ ସିଧା ହ୍ଵାଟସଆପ୍‌ରେ ଅର୍ଡର କରନ୍ତୁ",
+      ctaDesc:
+        "କନ୍ଧମାଳ ହଳଦୀ, କେନ୍ଦ୍ରାପଡ଼ାରେ ପିସା ଓ ପ୍ୟାକ୍। ପ୍ରତ୍ୟେକ ବ୍ୟାଚ୍‌ର ଲାବ୍ ରିପୋର୍ଟ ଆମ ୱେବସାଇଟ୍‌ରେ ଉପଲବ୍ଧ।",
+      ctaOrder: "ହ୍ଵାଟସଆପରେ ଅର୍ଡର କରନ୍ତୁ",
+      ctaReport: "ଲାବ୍ ରିପୋର୍ଟ ଦେଖନ୍ତୁ",
+      ctaBullet1: "ପ୍ରତ୍ୟେକ ପାଉଚ୍‌ରେ ବ୍ୟାଚ୍ ନମ୍ବର",
+      ctaBullet2: "ଲାବ୍ ରିପୋର୍ଟ ଅନଲାଇନ୍",
+      ctaBullet3: "ସିଧା ମାଲିକଙ୍କ ସହ କଥା ହୁଅନ୍ତୁ",
     },
-    process: {
-      subtitle: "ଆମର ପ୍ରକ୍ରିୟା", title: "କନ୍ଧମାଳରୁ ଆପଣଙ୍କ ରୋଷେଇ ଘର", desc: "ପ୍ରତ୍ୟେକ ପଦକ୍ଷେପ ଛୋଟ ବ୍ୟାଚରେ। ପ୍ରତ୍ୟେକ ପାଉଚ୍‌ରେ ବ୍ୟାଚ୍ ନମ୍ବର।",
-      s1t: "ସଂଗ୍ରହ", s1d: "କନ୍ଧମାଳରୁ ହଳଦୀ, ଏକ ସ୍ଥାନୀୟ ସମବାୟ ମାଧ୍ୟମରେ କିଣାଯାଇଛି।",
-      s2t: "ପରିଷ୍କାର", s2d: "ହାତରେ ଛାଣି ପରିଷ୍କାର।",
-      s3t: "ପିସାଇବା", s3d: "ସ୍ଥାନୀୟ ମିଲରେ ପିସାଯାଏ।",
-      s4t: "ପ୍ୟାକିଂ", s4d: "କେନ୍ଦ୍ରାପଡ଼ାରେ ପ୍ୟାକ୍। ପ୍ରତ୍ୟେକ ପାଉଚ୍‌ରେ ବ୍ୟାଚ୍ ନମ୍ବର।"
-    },
-    products: {
-      title: "ଆମର ଉତ୍ପାଦ", subtitle: "ଛୋଟ ବ୍ୟାଚ୍, କନ୍ଧମାଳ ହଳଦୀ", comingSoon: "ଶୀଘ୍ର ଆସୁଛି", orderNow: "ଅର୍ଡର କରନ୍ତୁ",
-      haldi: "କନ୍ଧମାଳ ହଳଦୀ", mirchi: "ଲଙ୍କା ଗୁଣ୍ଡ", garam: "ଗରମ ମସଲା", dhania: "ଧନିଆ ଗୁଣ୍ଡ", jeera: "ଜିରା ଗୁଣ୍ଡ", giftbox: "ଗିଫ୍ଟ ବକ୍ସ",
-      haldiDesc: "କେବଳ ହଳଦୀ। କନ୍ଧମାଳରୁ। ଛୋଟ ବ୍ୟାଚ୍‌ରେ ସ୍ଥାନୀୟ ମିଲ୍‌ରେ ପିସାଯାଇଛି।",
-      mirchiDesc: "ଶୀଘ୍ର ଆସୁଛି।",
-      garamDesc: "ଶୀଘ୍ର ଆସୁଛି।",
-      dhaniaDesc: "ଶୀଘ୍ର ଆସୁଛି।",
-      jeeraDesc: "ଶୀଘ୍ର ଆସୁଛି।",
-      giftboxDesc: "ଶୀଘ୍ର ଆସୁଛି।",
-      availableSoon: "ଶୀଘ୍ର ଆସୁଛି। ଆମେ ହ୍ଵାଟସଆପରେ ଜଣାଇବୁ।",
-      allProducts: "ସମସ୍ତ ଉତ୍ପାଦ", allProductsDesc: "କେବଳ ହଳଦୀ ଷ୍ଟକରେ ଅଛି।",
-      details: "ବିବରଣୀ", ingredients: "ଉପାଦାନ", addedColor: "ରଙ୍ଗ", addedPreservative: "ସଂରକ୍ଷଣ", sourced: "ଉତ୍ସ", processing: "ପ୍ରକ୍ରିୟା", batch: "ବ୍ୟାଚ୍", lab: "ଲାବ୍", price: "ମୂଲ୍ୟ", viewReport: "ରିପୋର୍ଟ ଦେଖନ୍ତୁ (PDF)"
-    },
-    faqs: {
-      title: "ଆପଣଙ୍କ ପ୍ରଶ୍ନ", desc: "ଆମର ହଳଦୀ କେଉଁଠୁ ଆସେ, କିପରି ପରୀକ୍ଷା ହୁଏ ଏବଂ କିପରି ଅର୍ଡର କରିବେ, ଜାଣନ୍ତୁ।",
-      q1: "ଅର୍ଗାନିକ୍ କି?", a1: "ନା। ଆମ ପାଖରେ ଅର୍ଗାନିକ୍ ସାର୍ଟିଫିକେଟ୍ ନାହିଁ, ତେଣୁ ଆମେ 'ଅର୍ଗାନିକ୍' ଦାବି କରୁନାହୁଁ। ଆପଣ ନିଜେ ଯାଞ୍ଚ କରିପାରିବେ ଏପରି କଥା ହିଁ କହୁ: କନ୍ଧମାଳ, ଓଡ଼ିଶାର ହଳଦୀ ଏବଂ ଏକ ଲାବ୍ ରିପୋର୍ଟ ଯାହା ଆପଣ ଏବେ ଖୋଲି ଦେଖିପାରିବେ।",
-      q2: "ରଙ୍ଗ ମିଶାଯାଇଛି କି?", a2: "ଆମ ହଳଦୀରେ କେବଳ ଗୋଟିଏ ଉପାଦାନ: ହଳଦୀ। ବ୍ୟାଚ୍ SGM-HAL-001 ଲେଡ୍ କ୍ରୋମେଟ୍ (ହଳଦୀରେ ବେଳେବେଳେ ମିଶାଯାଉଥିବା ହଳଦିଆ ରଙ୍ଗ) ପାଇଁ ପରୀକ୍ଷା ହୋଇଛି ଏବଂ ଫଳାଫଳ 'ଚିହ୍ନଟ ହୋଇନାହିଁ'। ମୂଳ ରିପୋର୍ଟ କ୍ୱାଲିଟି ପୃଷ୍ଠାରେ ଦେଖନ୍ତୁ।",
-      q3: "କେଉଁଠାରେ ବିତରଣ?", a3: "ଆମେ କେନ୍ଦ୍ରାପଡ଼ା, ଓଡ଼ିଶାରେ ଅଛୁ ଏବଂ ହ୍ଵାଟସଆପରେ ଅର୍ଡର ନେଉ। ଆପଣଙ୍କ ଠିକଣା ଓ ପିନ୍ କୋଡ୍ ହ୍ଵାଟସଆପରେ ପଠାନ୍ତୁ, ଡେଲିଭରି ସମ୍ଭବ କି ନାହିଁ, ଶୁଳ୍କ କେତେ ଓ କେତେ ଦିନ ଲାଗିବ ଆମେ ଜଣାଇବୁ।",
-      q4: "କର୍କୁମିନ କେତେ?", a4: "ଲାବ୍ ରିପୋର୍ଟ ଅନୁସାରେ କର୍କୁମିନଏଡ୍ 2.20% (FSSAI ସର୍ବନିମ୍ନ 2.0%)। ଆମେ 'ଉଚ୍ଚ କର୍କୁମିନ' ଦାବି କରୁନାହୁଁ।",
-      q5: "FSSAI ଅଛି କି?", a5: "ହଁ। ଆମର FSSAI ପଞ୍ଜୀକରଣ ନମ୍ବର ପ୍ରତ୍ୟେକ ପୃଷ୍ଠାର ଫୁଟରରେ ଅଛି। ଆପଣ foscos.fssai.gov.in ରେ ନିଜେ ଯାଞ୍ଚ କରିପାରିବେ।",
-      q6: "ବ୍ୟାଚ୍ ନମ୍ବର?", a6: "ବର୍ତ୍ତମାନର ବ୍ୟାଚ୍: SGM-HAL-001, ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷିତ। ନମ୍ବର ଆପଣଙ୍କ ପାଉଚ୍‌ର ପଛପଟେ ଛପା। କ୍ୱାଲିଟି ପୃଷ୍ଠାରେ ଏହି ନମ୍ବର ଦେଇ ରିପୋର୍ଟ ଦେଖନ୍ତୁ।"
-    },
-    quality: {
-      title: "ଲାବ୍ ପରୀକ୍ଷା ଫଳାଫଳ", desc: "ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରୁ ଆମର ପ୍ରଥମ ବ୍ୟାଚ୍ SGM-HAL-001 ର ଫଳାଫଳ। ମୂଳ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।",
-      keyFindings: "ମୁଖ୍ୟ ଫଳାଫଳ", curcuminoid: "କର୍କୁମିନଏଡ୍", leadChromate: "ଲେଡ୍ କ୍ରୋମେଟ୍", overallResult: "ଫଳାଫଳ", reportDate: "ତାରିଖ",
-      testsPerformed: "ପରୀକ୍ଷା", notTested: "ପରୀକ୍ଷା କରାଯାଇ ନାହିଁ", reportTitle: "ଲାବ୍ ରିପୋର୍ଟ", reportDesc: "ବ୍ୟାଚ୍ SGM-HAL-001 ପାଇଁ କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀ ଦେଇଥିବା ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।", downloadReport: "ଡାଉନଲୋଡ୍ (PDF)",
-      notesTitle: "ଆମେ କ'ଣ ପ୍ରତିଶ୍ରୁତି ଦେଉ, ଏବଂ କ'ଣ ଦାବି କରୁନାହୁଁ", note1: "ଉଚ୍ଚ କର୍କୁମିନ ଦାବି ନାହିଁ।", note2: "ଅର୍ଗାନିକ୍ କିମ୍ବା ସ୍ୱାସ୍ଥ୍ୟ ଲାଭର ଦାବି ନାହିଁ।", note3: "କର୍କୁମିନଏଡ୍ 2.20% (FSSAI ସର୍ବନିମ୍ନ 2.0%)।", note4: "ସେଲଫ୍-ଲାଇଫ୍ ଲାବ୍ ରିପୋର୍ଟ ମିଳିଲେ ଏଠାରେ ଯୋଡ଼ାଯିବ।"
-    },
-    footer: {
-      desc: "କେନ୍ଦ୍ରାପଡ଼ାରୁ ଛୋଟ ଘରୋଇ ବ୍ୟବସାୟ। ହଳଦୀ କନ୍ଧମାଳରୁ। ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷିତ।",
-      pages: "ପୃଷ୍ଠା", connect: "ଯୋଗାଯୋଗ", orderInfo: "ହ୍ଵାଟସଆପ୍ ଅର୍ଡର।", rights: "ସମସ୍ତ ଅଧିକାର ସଂରକ୍ଷିତ।", made: "କେନ୍ଦ୍ରାପଡ଼ାରେ ନିର୍ମିତ · SGM-HAL-001"
-    }
-  }
+  },
 };

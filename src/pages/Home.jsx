@@ -23,9 +23,8 @@ import { useAdminData } from "../context/AdminDataContext";
 import { useLanguage } from "../context/LanguageContext";
 
 const LAB_IMAGE =
-  "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80";
-const STORY_IMAGE =
-  "/images/kandhamal-to-shrikhetra-story.png";
+  "/images/haldi-sundrying-chakki.png";
+const STORY_IMAGE = "/images/kandhamal-to-shrikhetra-story.png";
 
 const DEFAULT_REGION = {
   stateName: "India",
@@ -243,7 +242,6 @@ const detectRegionByLanguage = () => {
 export default function Home() {
   const { t } = useLanguage();
   const { products: PRODUCTS, site: SITE, labReport: LAB_REPORT } = useAdminData();
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [region, setRegion] = useState(() => detectRegionByLanguage() || DEFAULT_REGION);
 
   useEffect(() => {
@@ -290,22 +288,86 @@ export default function Home() {
     };
   }, []);
 
-  const categories = ["All", "Haldi (In Stock)", "Coming Soon"];
-
-  const filteredProducts =
-    selectedCategory === "All"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => {
-          if (selectedCategory === "Haldi (In Stock)") return p.status === "live";
-          if (selectedCategory === "Coming Soon") return p.status === "soon";
-          return true;
-        });
+  // Only 3 live haldi items on the Home page (200g, 500g, 1kg)
+  const homeProducts = PRODUCTS.filter((p) => p.status === "live").slice(0, 3);
 
   return (
     <div className="relative overflow-hidden bg-cream min-h-screen text-charcoal">
       <Hero />
 
-      {/* PRODUCTS */}
+      {/* ---------------- 1. OUR STORY ---------------- */}
+      <section
+        id="about-shrikhetra"
+        aria-label="About Shrikhetra Gold Masala"
+        className="section-pad bg-white relative overflow-hidden"
+      >
+        <div className="container-max">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-5 relative">
+              <ScrollReveal>
+                <div className="relative mx-auto max-w-md lg:max-w-none">
+                  <div className="absolute -inset-2.5 rounded-[2.5rem] border-2 border-gold/30 rotate-1 transition-transform duration-700 hover:rotate-0" />
+                  <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border border-forest/10 bg-forest-dark">
+                    <img
+                      src={STORY_IMAGE}
+                      alt="Kandhamal turmeric sourcing"
+                      className="w-full h-full object-cover object-center filter saturate-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/30 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4 bg-forest-dark/90 backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-cream">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-gold block">
+                        Sourcing Region
+                      </span>
+                      <p className="font-serif text-sm sm:text-base font-bold text-cream mt-0.5">
+                        Kandhamal, Odisha
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            <div className="lg:col-span-7">
+              <ScrollReveal delay={0.15}>
+                <div className="max-w-xl">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-forest text-xs font-semibold tracking-[0.25em] uppercase border border-gold/30">
+                    <Leaf size={13} className="text-forest" />
+                    {t?.home?.storyTitle || "Our Story"}
+                  </span>
+                  <h2 className="heading-lg text-forest mt-3.5 tracking-tight leading-tight">
+                    Our Story: From Odisha to Your Kitchen
+                  </h2>
+                  <div className="w-14 h-1 bg-gold mt-4 mb-6 rounded-full" />
+                  <div className="space-y-4 text-charcoal/80 leading-relaxed text-sm sm:text-base">
+                    <p className="font-light">
+                      {t?.home?.storyPara1 ||
+                        "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Gualsingh, Kendrapara. Turmeric comes from Kandhamal, and every batch is tested at Kalyani Laboratories, Bhubaneswar."}
+                    </p>
+                    <p className="text-charcoal/70">
+                      {t?.home?.storyPara2 ||
+                        "We write only what can be verified, ensuring transparency for your family's kitchen."}
+                    </p>
+                  </div>
+                  <div className="mt-8 pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
+                    <Link
+                      to="/story"
+                      className="btn-primary inline-flex items-center gap-2 group px-7 py-3.5 shadow-md shadow-forest/20 hover:shadow-xl transition-all"
+                    >
+                      <span>{t?.home?.storyBtn || "Read Our Full Story"}</span>
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- 2. PRODUCTS (only 3 haldi packs on Home) ---------------- */}
       <section
         id="kandhamal-haldi"
         aria-label="Kandhamal Haldi Products"
@@ -328,24 +390,8 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          <div className="flex items-center justify-start sm:justify-center overflow-x-auto hide-scrollbar gap-2 sm:gap-3 mb-10 pb-2 px-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`cursor-pointer px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all whitespace-nowrap ${
-                  selectedCategory === cat
-                    ? "bg-forest text-cream shadow-md shadow-forest/20 scale-105"
-                    : "bg-white text-charcoal/80 border border-forest/10 hover:border-gold/50 hover:bg-forest/5"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-            {filteredProducts.map((p, i) => (
+            {homeProducts.map((p, i) => (
               <ScrollReveal key={p.id || i} delay={i * 0.08}>
                 <div className="h-full">
                   <ProductCard product={p} />
@@ -364,14 +410,14 @@ export default function Home() {
               to="/products"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-forest/15 text-forest hover:text-gold-dark hover:border-gold text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md"
             >
-              <span>View All Pack Sizes</span>
+              <span>View All Products</span>
               <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* LAB REPORT */}
+      {/* ---------------- 3. LAB REPORT ---------------- */}
       <section
         id="lab-report"
         aria-label="Kandhamal Haldi Lab Report"
@@ -505,7 +551,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TURMERIC USES (DYNAMIC REGION) */}
+      {/* ---------------- 4. EVERYDAY KITCHEN USES ---------------- */}
       <section className="section-pad bg-cream relative overflow-hidden">
         <div className="container-max relative z-10">
           <ScrollReveal>
@@ -544,82 +590,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* OUR STORY */}
-      <section
-        id="about-shrikhetra"
-        aria-label="About Shrikhetra Gold Masala"
-        className="section-pad bg-white relative overflow-hidden"
-      >
-        <div className="container-max">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-5 relative">
-              <ScrollReveal>
-                <div className="relative mx-auto max-w-md lg:max-w-none">
-                  <div className="absolute -inset-2.5 rounded-[2.5rem] border-2 border-gold/30 rotate-1 transition-transform duration-700 hover:rotate-0" />
-                  <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border border-forest/10 bg-forest-dark">
-                    <img
-                      src={STORY_IMAGE}
-                      alt="Kandhamal turmeric sourcing"
-                      className="w-full h-full object-cover object-center filter saturate-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/30 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 bg-forest-dark/90 backdrop-blur-md border border-gold/30 rounded-2xl p-4 text-cream">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-gold block">
-                        Sourcing Region
-                      </span>
-                      <p className="font-serif text-sm sm:text-base font-bold text-cream mt-0.5">
-                        Kandhamal, Odisha
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ScrollReveal delay={0.15}>
-                <div className="max-w-xl">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-forest text-xs font-semibold tracking-[0.25em] uppercase border border-gold/30">
-                    <Leaf size={13} className="text-forest" />
-                    {t?.home?.storyTitle || "Our Story"}
-                  </span>
-                  <h2 className="heading-lg text-forest mt-3.5 tracking-tight leading-tight">
-                    Our Story: From Odisha to Your Kitchen
-                  </h2>
-                  <div className="w-14 h-1 bg-gold mt-4 mb-6 rounded-full" />
-                  <div className="space-y-4 text-charcoal/80 leading-relaxed text-sm sm:text-base">
-                    <p className="font-light">
-                      {t?.home?.storyPara1 ||
-                        "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Gualsingh, Kendrapara. Turmeric comes from Kandhamal, and every batch is tested at Kalyani Laboratories, Bhubaneswar."}
-                    </p>
-                    <p className="text-charcoal/70">
-                      {t?.home?.storyPara2 ||
-                        "We write only what can be verified, ensuring transparency for your family's kitchen."}
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
-                    <Link
-                      to="/story"
-                      className="btn-primary inline-flex items-center gap-2 group px-7 py-3.5 shadow-md shadow-forest/20 hover:shadow-xl transition-all"
-                    >
-                      <span>{t?.home?.storyBtn || "Read Our Full Story"}</span>
-                      <ArrowRight
-                        size={16}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <ProcessSection />
       <LabSummary />
 
-      {/* FINAL CTA */}
+      {/* ---------------- FINAL CTA ---------------- */}
       <section
         aria-label="Order Kandhamal Haldi on WhatsApp"
         className="py-16 sm:py-20 bg-forest-dark text-cream relative overflow-hidden border-t border-gold/30 text-center"
