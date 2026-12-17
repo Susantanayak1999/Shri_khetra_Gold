@@ -8,34 +8,25 @@ import {
   CheckCircle2,
   Flame,
   MapPin,
-  MessageCircle
+  MessageCircle,
 } from "lucide-react";
 import Hero from "../components/Hero";
-import TrustStrip from "../components/TrustStrip";
 import ProductCard from "../components/ProductCard";
 import ProcessSection from "../components/ProcessSection";
 import LabSummary from "../components/LabSummary";
 import FAQ from "../components/FAQ";
 import ScrollReveal from "../components/ScrollReveal";
-import { PRODUCTS, SITE } from "../data/siteData";
+import { useAdminData } from "../context/AdminDataContext";
 import { useLanguage } from "../context/LanguageContext";
 
-/* ------------------------------------------------------------------
-   TODO BEFORE LAUNCH
-   1. Replace the two stock photos below with YOUR real photos
-      (put them in /public/images/ and use paths like "/images/haldi-lab.jpg").
-   2. Fill REPORT_NO and REPORT_DATE exactly as printed on the Kalyani PDF.
-      While they are empty, the report line is hidden automatically.
-------------------------------------------------------------------- */
 const LAB_IMAGE =
-  "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80"; // TODO: real haldi photo
+  "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80";
 const STORY_IMAGE =
-  "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85"; // TODO: real photo (mill / pouch / haldi)
-const REPORT_NO = ""; // e.g. "KL/2026/XXXX" (copy from PDF)
-const REPORT_DATE = ""; // e.g. "DD Mon 2026" (copy from PDF)
+  "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85";
 
 export default function Home() {
   const { t } = useLanguage();
+  const { products: PRODUCTS, site: SITE, labReport: LAB_REPORT } = useAdminData();
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const categories = ["All", "Haldi (In Stock)", "Coming Soon"];
@@ -52,7 +43,6 @@ export default function Home() {
   return (
     <div className="relative overflow-hidden bg-cream min-h-screen text-charcoal">
       <Hero />
-      <TrustStrip />
 
       {/* ---------------- PRODUCTS ---------------- */}
       <section id="featured-harvest" className="section-pad relative overflow-hidden bg-cream">
@@ -61,11 +51,13 @@ export default function Home() {
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-semibold tracking-[0.25em] text-forest uppercase mb-3">
                 <Sparkles size={13} className="text-gold" />
-                {t.home.productsTitle}
+                {t?.home?.productsTitle || "Our Products"}
               </span>
-              <h2 className="heading-lg text-forest mt-1">{t.home.productsSub}</h2>
+              <h2 className="heading-lg text-forest mt-1">
+                {t?.home?.productsSub || "Small Batches, Big Aroma"}
+              </h2>
               <p className="text-charcoal/70 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-                Chhote batch mein pisi, har batch lab tested.
+                Ground in small batches. Every batch is lab tested.
               </p>
             </div>
           </ScrollReveal>
@@ -96,7 +88,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Price note: required for online selling */}
           <p className="mt-6 text-center text-xs text-charcoal/60">
             All prices are MRP, inclusive of all taxes. Best before date is printed on every pouch.
           </p>
@@ -125,12 +116,13 @@ export default function Home() {
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-2 border border-gold/30">
                 <Leaf size={13} />
-                Lab Se Tested
+                Lab Tested
               </span>
-              <h2 className="heading-lg text-cream">Har batch ki lab report website pe</h2>
+              <h2 className="heading-lg text-cream">
+                Every batch has a lab report online
+              </h2>
               <p className="text-cream/75 text-sm sm:text-base mt-2 max-w-lg mx-auto">
-                Batch SGM-HAL-001 ka test Kalyani Laboratories, Bhubaneswar mein hua. Lead chromate,
-                heavy metals aur aflatoxin ke tests mein pass.
+                Batch {LAB_REPORT?.batch || "SGM-HAL-001"} was tested at Kalyani Laboratories, Bhubaneswar. All tests for lead chromate, heavy metals, and aflatoxin passed.
               </p>
             </div>
           </ScrollReveal>
@@ -150,7 +142,9 @@ export default function Home() {
                       <MapPin size={11} />
                       <span>Origin</span>
                     </div>
-                    <p className="text-xs sm:text-sm font-semibold text-cream mt-0.5">Kandhamal, Odisha</p>
+                    <p className="text-xs sm:text-sm font-semibold text-cream mt-0.5">
+                      Kandhamal, Odisha
+                    </p>
                   </div>
                 </div>
               </div>
@@ -164,13 +158,14 @@ export default function Home() {
                 </div>
 
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-gold mb-1">Details</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                    Details
+                  </div>
                   <p className="text-cream/90 text-xs sm:text-sm leading-relaxed">
-                    Khushboo: Haldi ki gehri, mitti jaisi mehek.
+                    Aroma: Deep, earthy fragrance of turmeric.
                   </p>
                   <div className="text-[11px] text-cream/60 mt-2 pt-2 border-t border-white/10">
-                    <span className="text-gold font-medium">Kahan use karein:</span> Dal tadka, sabzi,
-                    curry, haldi doodh, achaar.
+                    <span className="text-gold font-medium">Where to use:</span> Dal tadka, sabzi, curry, haldi doodh, pickles.
                   </div>
                 </div>
 
@@ -183,9 +178,11 @@ export default function Home() {
                       </span>
                     </div>
                     <p className="font-serif text-base sm:text-lg font-bold text-cream">
-                      2.20% <span className="text-xs font-normal text-cream/60">(FSSAI min. 2.0%)</span>
+                      {LAB_REPORT?.curcuminoid || "2.20% (FSSAI min. 2.0%)"}
                     </p>
-                    <span className="text-[10px] text-emerald-400 block mt-0.5">Lab Tested</span>
+                    <span className="text-[10px] text-emerald-400 block mt-0.5">
+                      Lab Tested
+                    </span>
                   </div>
 
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4">
@@ -196,25 +193,24 @@ export default function Home() {
                       </span>
                     </div>
                     <p className="font-serif text-base sm:text-lg font-bold text-cream">
-                      FSSAI parameters: Pass
+                      {LAB_REPORT?.result || "FSSAI parameters: Pass"}
                     </p>
                     <span className="text-[10px] text-cream/60 block mt-0.5">
-                      Lead chromate: Not Detected
+                      Lead chromate: {LAB_REPORT?.leadChromate || "Not Detected"}
                     </span>
                   </div>
                 </div>
 
-                {(REPORT_NO || REPORT_DATE) && (
+                {(LAB_REPORT?.sampleId || LAB_REPORT?.date) && (
                   <p className="text-[11px] text-cream/60">
-                    {REPORT_NO && <>Report No.: {REPORT_NO}</>}
-                    {REPORT_NO && REPORT_DATE && " · "}
-                    {REPORT_DATE && <>Report Date: {REPORT_DATE}</>}
+                    {LAB_REPORT.sampleId && <>Report No.: {LAB_REPORT.sampleId}</>}
+                    {LAB_REPORT.sampleId && LAB_REPORT.date && " · "}
+                    {LAB_REPORT.date && <>Report Date: {LAB_REPORT.date}</>}
                   </p>
                 )}
 
                 <p className="text-[11px] text-cream/50 leading-relaxed">
-                  Results are for the tested sample of Batch SGM-HAL-001. Every new batch gets its own
-                  report.
+                  Results are for the tested sample of Batch {LAB_REPORT?.batch || "SGM-HAL-001"}. Every new batch gets its own report.
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -269,26 +265,28 @@ export default function Home() {
             <div className="lg:col-span-7">
               <ScrollReveal delay={0.15}>
                 <div className="max-w-xl">
-                  {/* Badge text comes from translation file (t.home.storyTitle).
-                      Change it there to "Our Story" so it doesn't repeat the heading. */}
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-forest text-xs font-semibold tracking-[0.25em] uppercase border border-gold/30">
                     <Leaf size={13} className="text-forest" />
-                    {t.home.storyTitle}
+                    {t?.home?.storyTitle || "Our Story"}
                   </span>
                   <h2 className="heading-lg text-forest mt-3.5 tracking-tight leading-tight">
                     From Shrikhetra, with Shraddha
                   </h2>
                   <div className="w-14 h-1 bg-gold mt-4 mb-6 rounded-full" />
                   <div className="space-y-4 text-charcoal/80 leading-relaxed text-sm sm:text-base">
-                    <p className="font-light">{t.home.storyPara1}</p>
-                    <p className="text-charcoal/70">{t.home.storyPara2}</p>
+                    <p className="font-light">
+                      {t?.home?.storyPara1 || "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Gualsingh, Kendrapara. Turmeric comes from Kandhamal, and every batch is tested at Kalyani Laboratories, Bhubaneswar."}
+                    </p>
+                    <p className="text-charcoal/70">
+                      {t?.home?.storyPara2 || "We write only what can be verified, ensuring transparency for your family's kitchen."}
+                    </p>
                   </div>
                   <div className="mt-8 pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
                     <Link
                       to="/story"
                       className="btn-primary inline-flex items-center gap-2 group px-7 py-3.5 shadow-md shadow-forest/20 hover:shadow-xl transition-all"
                     >
-                      <span>{t.home.storyBtn}</span>
+                      <span>{t?.home?.storyBtn || "Read Our Full Story"}</span>
                       <ArrowRight
                         size={16}
                         className="transition-transform duration-300 group-hover:translate-x-1"
@@ -310,11 +308,11 @@ export default function Home() {
         <div className="container-max relative z-10 max-w-3xl mx-auto px-4">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-4 border border-gold/30">
             <Sparkles size={13} />
-            Kandhamal Haldi, Batch Report ke saath
+            Kandhamal Haldi, With Batch Report
           </span>
           <h2 className="heading-lg text-cream">Order Kandhamal Haldi Today</h2>
           <p className="text-cream/75 text-sm sm:text-base mt-3 leading-relaxed">
-            Kandhamal ki haldi, Kendrapara mein pisi aur pack hui. Batch ki lab report website pe.
+            Kandhamal turmeric, ground and packed in Kendrapara. The lab report for every batch is available on our website.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -325,20 +323,20 @@ export default function Home() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold text-forest-dark font-bold text-sm tracking-wide shadow-xl shadow-gold/20 hover:bg-gold-light transition-all"
             >
               <MessageCircle size={18} />
-              <span>WhatsApp pe Order Karo</span>
+              <span>Order on WhatsApp</span>
             </a>
             <Link
               to="/quality"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white/5 hover:bg-white/10 text-cream border border-white/15 text-sm font-medium transition-all"
             >
-              <span>Lab Report Dekho</span>
+              <span>View Lab Report</span>
             </Link>
           </div>
 
           <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs text-cream/60">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-gold" />
-              Batch number har pouch pe
+              Batch number on every pouch
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-gold" />
@@ -346,7 +344,7 @@ export default function Home() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-gold" />
-              Seedha maalik se baat
+              Talk directly to the owner
             </span>
           </div>
         </div>

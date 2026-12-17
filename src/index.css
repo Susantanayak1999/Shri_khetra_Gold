@@ -23,7 +23,7 @@
 }
 
 html {
-  overflow-y: scroll; /* Preserves scroll gutter to avoid layout shift across route changes */
+  overflow-y: scroll;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -131,12 +131,12 @@ body {
 
 .container-max {
   width: 100%;
-  max-width: 80rem; /* 1280px */
+  max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Typography Hierarchy - CHANGED TO POPPINS */
+/* Typography Hierarchy */
 .heading-xl {
   font-family: var(--font-poppins);
   font-size: 2.25rem;
@@ -162,5 +162,25 @@ body {
 @media (min-width: 768px) {
   .heading-lg {
     font-size: 2.75rem;
+  }
+}
+
+.heading-hero-serif {
+  font-family: var(--font-playfair);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .heading-hero-serif {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-hero-serif {
+    font-size: 3.5rem;
   }
 }

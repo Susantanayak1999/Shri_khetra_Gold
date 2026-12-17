@@ -11,6 +11,7 @@ import Quality from "./pages/Quality";
 import FAQPage from "./pages/FAQPage";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
+import AdminPanel from "./pages/AdminPanel";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -27,13 +28,14 @@ const pageTransition = {
 
 export default function App() {
   const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+
   return (
     <div className="min-h-screen flex flex-col bg-cream overflow-x-hidden">
       <ScrollToTop />
-      <Navbar />
+      {!isAdmin && <Navbar />}
       
-      {/* pt-24 ensures content starts below the fixed navbar */}
-      <main className="flex-1 pt-24 md:pt-28">
+      <main className={`flex-1 ${!isAdmin ? "pt-24 md:pt-28" : ""}`}>
         <AnimatePresence mode="wait">
           <motion.div key={location.pathname} {...pageTransition}>
             <Routes location={location}>
@@ -44,12 +46,14 @@ export default function App() {
               <Route path="/faq" element={<FAQPage />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/admin" element={<AdminPanel />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
       </main>
-      <Footer />
-      <WhatsAppButton />
+      
+      {!isAdmin && <Footer />}
+      {!isAdmin && <WhatsAppButton />}
     </div>
   );
 }

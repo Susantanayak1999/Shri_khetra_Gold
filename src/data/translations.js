@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
-   Corrected translations.
-   - English, Hindi and Odia now say the same thing everywhere.
+   Translations. The old brand name has been removed from all three
+   languages. English, Hindi and Odia say the same thing everywhere.
    - Please have the Hindi and Odia lines read once by a native speaker
      before launch.
    - Keep the FSSAI lines only once the real FSSAI number is in the footer.
@@ -13,9 +13,13 @@ export const translations = {
     },
     hero: {
       top: "Kandhamal · Odisha",
-      title1: "Kandhamal ki Haldi,",
-      title2: "Shrikhetra ki Shraddha ke saath",
-      desc: "Small batch, lab-tested turmeric. Sirf haldi. Kuch aur nahi milaya.",
+      slides: [
+        { title1: "The Golden Turmeric", title2: "of Kandhamal." },
+        { title1: "Golden Haldi,", title2: "Rooted in Kandhamal." },
+        { title1: "From Kandhamal's Soil", title2: "to Your Kitchen." },
+      ],
+      desc: "Small batch. Single ingredient. Lab tested.",
+      badge1: "Lab Tested Batch", badge2: "Kandhamal Sourced", badge3: "Turmeric Only", badge4: "No Added Colour",
       btnOrder: "Order on WhatsApp", btnLab: "View Lab Report", batch: "Batch SGM-HAL-001", lab: "Kalyani Labs",
       product: "Kandhamal Haldi", photo: "Product photo", tested: "Lab Tested", pass: "Passes FSSAI quality parameters",
     },
@@ -25,7 +29,7 @@ export const translations = {
     home: {
       productsTitle: "Our Products", productsSub: "Small Batches, Kandhamal Haldi",
       storyTitle: "Our Story",
-      storyPara1: "The name Shrikhetra is associated with Jagannath Dham. We are a small home-scale business from Kendrapara, Odisha. Our turmeric comes from Kandhamal, and our first batch, SGM-HAL-001, was tested at Kalyani Laboratories, Bhubaneswar.",
+      storyPara1: "We are a small home-scale business from Kendrapara, Odisha. Our turmeric comes from Kandhamal, and our first batch, SGM-HAL-001, was tested at Kalyani Laboratories, Bhubaneswar.",
       storyPara2: "We write only what we can show proof for.",
       storyBtn: "Read Our Full Story", storyImage: "Story photo"
     },
@@ -76,8 +80,13 @@ export const translations = {
     },
     hero: {
       top: "कंधमाल · ओडिशा",
-      title1: "कंधमाल की हल्दी,", title2: "श्रीक्षेत्र की श्रद्धा के साथ",
-      desc: "छोटे बैच की हल्दी, लैब में टेस्ट की हुई। सिर्फ़ हल्दी, कुछ और नहीं मिलाया।",
+      slides: [
+        { title1: "कंधमाल की", title2: "सुनहरी हल्दी।" },
+        { title1: "सुनहरी हल्दी,", title2: "कंधमाल की जड़ों से।" },
+        { title1: "कंधमाल की मिट्टी से", title2: "आपकी रसोई तक।" },
+      ],
+      desc: "छोटे बैच। एक ही सामग्री। लैब में जाँची हुई।",
+      badge1: "लैब टेस्टेड बैच", badge2: "कंधमाल से प्राप्त", badge3: "सिर्फ़ हल्दी", badge4: "कोई रंग नहीं मिलाया",
       btnOrder: "व्हाट्सएप पर ऑर्डर करें", btnLab: "लैब रिपोर्ट देखें", batch: "बैच SGM-HAL-001", lab: "कल्याणी लैब्स",
       product: "कंधमाल हल्दी", photo: "उत्पाद की फोटो", tested: "लैब टेस्टेड", pass: "FSSAI गुणवत्ता मापदंड पास",
     },
@@ -87,7 +96,7 @@ export const translations = {
     home: {
       productsTitle: "हमारे उत्पाद", productsSub: "छोटे बैच, कंधमाल की हल्दी",
       storyTitle: "हमारी कहानी",
-      storyPara1: "श्रीक्षेत्र का नाम जगन्नाथ धाम से जुड़ा है। हम गुअलसिंह, केंद्रपाड़ा, ओडिशा का एक छोटा घरेलू व्यवसाय हैं। हमारी हल्दी कंधमाल से आती है, और हमारे पहले बैच SGM-HAL-001 की जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई।",
+      storyPara1: "हम गुअलसिंह, केंद्रपाड़ा, ओडिशा का एक छोटा घरेलू व्यवसाय हैं। हमारी हल्दी कंधमाल से आती है, और हमारे पहले बैच SGM-HAL-001 की जाँच कल्याणी लैबोरेटरीज़, भुवनेश्वर में हुई।",
       storyPara2: "हम सिर्फ़ वही लिखते हैं जिसका हमारे पास प्रमाण है।",
       storyBtn: "हमारी कहानी पढ़ें", storyImage: "कहानी की फोटो"
     },
@@ -138,8 +147,13 @@ export const translations = {
     },
     hero: {
       top: "କନ୍ଧମାଳ · ଓଡ଼ିଶା",
-      title1: "କନ୍ଧମାଳର ହଳଦୀ,", title2: "ଶ୍ରୀକ୍ଷେତ୍ରର ଶ୍ରଦ୍ଧା ସହିତ",
-      desc: "ଛୋଟ ବ୍ୟାଚ୍‌ର ହଳଦୀ, ଲାବ୍‌ରେ ପରୀକ୍ଷିତ। କେବଳ ହଳଦୀ, ଅନ୍ୟ କିଛି ମିଶାଯାଇ ନାହିଁ।",
+      slides: [
+        { title1: "କନ୍ଧମାଳର", title2: "ସୁନେଲି ହଳଦୀ।" },
+        { title1: "ସୁନେଲି ହଳଦୀ,", title2: "କନ୍ଧମାଳର ମୂଳରୁ।" },
+        { title1: "କନ୍ଧମାଳ ମାଟିରୁ", title2: "ଆପଣଙ୍କ ରୋଷେଇ ଘର ପର୍ଯ୍ୟନ୍ତ।" },
+      ],
+      desc: "ଛୋଟ ବ୍ୟାଚ୍। କେବଳ ଗୋଟିଏ ଉପାଦାନ। ଲାବ୍‌ରେ ପରୀକ୍ଷିତ।",
+      badge1: "ଲାବ୍ ପରୀକ୍ଷିତ ବ୍ୟାଚ୍", badge2: "କନ୍ଧମାଳରୁ", badge3: "କେବଳ ହଳଦୀ", badge4: "ରଙ୍ଗ ମିଶାଯାଇ ନାହିଁ",
       btnOrder: "ହ୍ଵାଟସଆପରେ ଅର୍ଡର କରନ୍ତୁ", btnLab: "ଲାବ୍ ରିପୋର୍ଟ ଦେଖନ୍ତୁ", batch: "ବ୍ୟାଚ୍ SGM-HAL-001", lab: "କଲ୍ୟାଣୀ ଲାବ୍ସ",
       product: "କନ୍ଧମାଳ ହଳଦୀ", photo: "ଉତ୍ପାଦର ଫଟୋ", tested: "ଲାବ୍ ପରୀକ୍ଷିତ", pass: "FSSAI ଗୁଣବତ୍ତା ମାନଦଣ୍ଡ ପାସ୍",
     },
@@ -149,7 +163,7 @@ export const translations = {
     home: {
       productsTitle: "ଆମର ଉତ୍ପାଦ", productsSub: "ଛୋଟ ବ୍ୟାଚ୍, କନ୍ଧମାଳ ହଳଦୀ",
       storyTitle: "ଆମର କାହାଣୀ",
-      storyPara1: "ଶ୍ରୀକ୍ଷେତ୍ର ନାମ ଜଗନ୍ନାଥ ଧାମ ସହ ଜଡ଼ିତ। ଆମେ କେନ୍ଦ୍ରାପଡ଼ାର ଏକ ଛୋଟ ଘରୋଇ ବ୍ୟବସାୟ। ଆମର ହଳଦୀ କନ୍ଧମାଳରୁ ଆସେ, ଏବଂ ଆମର ପ୍ରଥମ ବ୍ୟାଚ୍ SGM-HAL-001 ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷା ହୋଇଛି।",
+      storyPara1: "ଆମେ କେନ୍ଦ୍ରାପଡ଼ାର ଏକ ଛୋଟ ଘରୋଇ ବ୍ୟବସାୟ। ଆମର ହଳଦୀ କନ୍ଧମାଳରୁ ଆସେ, ଏବଂ ଆମର ପ୍ରଥମ ବ୍ୟାଚ୍ SGM-HAL-001 ଭୁବନେଶ୍ୱରର କଲ୍ୟାଣୀ ଲାବୋରେଟୋରୀରେ ପରୀକ୍ଷା ହୋଇଛି।",
       storyPara2: "ଆମେ କେବଳ ସେତିକି ଲେଖୁ, ଯାହାର ପ୍ରମାଣ ଆମ ପାଖରେ ଅଛି।",
       storyBtn: "ଆମର କାହାଣୀ ପଢ଼ନ୍ତୁ", storyImage: "କାହାଣୀର ଫଟୋ"
     },
